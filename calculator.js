@@ -1,8 +1,6 @@
 // Thread & Style Boutique - Market Stall Calculator
-// A made-up fabric and sewing stall.
-// All prices are in Nigerian Naira (₦).
+// A made-up fabric and sewing stall. All prices are in naira (₦).
 
-// Product inventory
 const products = [
   { name: "Ankara fabric (6 yards)", price: 8500, quantity: 12 },
   { name: "Lace fabric (5 yards)", price: 15000, quantity: 4 },
@@ -10,8 +8,15 @@ const products = [
   { name: "Adire fabric (6 yards)", price: 6500, quantity: 9 },
   { name: "Plain cotton (per yard)", price: 3500, quantity: 20 },
   { name: "Buttons (pack)", price: 500, quantity: 40 },
-  { name: "Zipper", price: 300, quantity: 2 },
+  { name: "Zipper", price: 300, quantity: 25 },
   { name: "Sewing thread", price: 400, quantity: 30 },
   { name: "Gele (head tie)", price: 4500, quantity: 6 },
-  { name: "Measuring tape", price: 700, quantity: 4 },
+  { name: "Measuring tape", price: 700, quantity: 15 },
 ];
+
+function naira(amount) {
+  return "₦" + amount.toLocaleString("en-NG");
+}
+
+console.log("=== Thread & Style Boutique ===");
+console.log("Products loaded: " + products.length);
