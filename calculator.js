@@ -14,6 +14,12 @@ const products = [
   { name: "Measuring tape", price: 700, quantity: 15 },
 ];
 
+const order = [
+  { name: "Ankara fabric (6 yards)", quantity: 3 },
+  { name: "Lace fabric (5 yards)", quantity: 1 },
+  { name: "Buttons (pack)", quantity: 5 },
+];
+
 const FREE_DELIVERY_FROM = 50000;
 const DELIVERY_FEE = 2000;
 
@@ -42,10 +48,58 @@ function deliveryFee(subtotal) {
   return DELIVERY_FEE;
 }
 
+function buildReceipt(order, products) {
+  let subtotal = 0;
+  const lines = [];
+
+  for (const item of order) {
+    const product = products.find(function (p) {
+      return p.name === item.name;
+    });
+
+    if (product === undefined) {
+      console.log("Not found, skipped: " + item.name);
+      continue;
+    }
+    if (item.quantity > product.quantity) {
+      console.log("Not enough stock, skipped: " + item.name);
+      continue;
+    }
+
+    const lineTotal = product.price * item.quantity;
+    subtotal += lineTotal;
+    lines.push({
+      name: product.name,
+      quantity: item.quantity,
+      price: product.price,
+      lineTotal: lineTotal,
+    });
+  }
+
+  const delivery = deliveryFee(subtotal);
+  return {
+    lines: lines,
+    subtotal: subtotal,
+    delivery: delivery,
+    total: subtotal + delivery,
+  };
+}
+
 console.log("=== Thread & Style Boutique ===\n");
 console.log("Total stock value: " + naira(totalStockValue(products)));
 console.log("\nLow-stock items (fewer than 5):");
 for (const product of lowStock(products)) {
   console.log("- " + product.name + " (" + product.quantity + " left)");
 }
-console.log("\nDelivery rule: free from " + naira(FREE_DELIVERY_FROM) + ", else " + naira(DELIVERY_FEE));
+
+const receipt = buildReceipt(order, products);
+console.log("\n--- Receipt ---");
+for (const line of receipt.lines) {
+  console.log(
+    line.name + ": " + line.quantity + " x " + naira(line.price) +
+      " = " + naira(line.lineTotal)
+  );
+}
+console.log("Subtotal: " + naira(receipt.subtotal));
+console.log("Delivery: " + naira(receipt.delivery));
+console.log("Total:    " + naira(receipt.total));
