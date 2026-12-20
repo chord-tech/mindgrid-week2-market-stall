@@ -18,5 +18,13 @@ function naira(amount) {
   return "₦" + amount.toLocaleString("en-NG");
 }
 
-console.log("=== Thread & Style Boutique ===");
-console.log("Products loaded: " + products.length);
+function totalStockValue(products) {
+  let total = 0;
+  for (const product of products) {
+    total += product.price * product.quantity;
+  }
+  return total;
+}
+
+console.log("=== Thread & Style Boutique ===\n");
+console.log("Total stock value: " + naira(totalStockValue(products)));
