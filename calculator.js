@@ -26,5 +26,15 @@ function totalStockValue(products) {
   return total;
 }
 
+function lowStock(products) {
+  return products.filter(function (product) {
+    return product.quantity < 5;
+  });
+}
+
 console.log("=== Thread & Style Boutique ===\n");
 console.log("Total stock value: " + naira(totalStockValue(products)));
+console.log("\nLow-stock items (fewer than 5):");
+for (const product of lowStock(products)) {
+  console.log("- " + product.name + " (" + product.quantity + " left)");
+}
