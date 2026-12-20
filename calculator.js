@@ -14,6 +14,9 @@ const products = [
   { name: "Measuring tape", price: 700, quantity: 15 },
 ];
 
+const FREE_DELIVERY_FROM = 50000;
+const DELIVERY_FEE = 2000;
+
 function naira(amount) {
   return "₦" + amount.toLocaleString("en-NG");
 }
@@ -32,9 +35,17 @@ function lowStock(products) {
   });
 }
 
+function deliveryFee(subtotal) {
+  if (subtotal >= FREE_DELIVERY_FROM) {
+    return 0;
+  }
+  return DELIVERY_FEE;
+}
+
 console.log("=== Thread & Style Boutique ===\n");
 console.log("Total stock value: " + naira(totalStockValue(products)));
 console.log("\nLow-stock items (fewer than 5):");
 for (const product of lowStock(products)) {
   console.log("- " + product.name + " (" + product.quantity + " left)");
 }
+console.log("\nDelivery rule: free from " + naira(FREE_DELIVERY_FROM) + ", else " + naira(DELIVERY_FEE));
