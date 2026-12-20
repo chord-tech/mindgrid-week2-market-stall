@@ -25,7 +25,8 @@ You can change the order array in calculator.js to try different items and quant
 - How to break a problem into small functions
 - How to write clear commit messages that start with a verb
 - How to use Git and GitHub so each feature has its own commit
+- ChatGPT helped me plan the project steps and commits, understand how to run the calculator, review its output, and add the terminal screenshot to this README.
 
 ## Screenshot
 
-Take a screenshot of the terminal after running node calculator.js and add it here later.
+![Terminal output from calculator.js](screenshots/screenshots-terminal-output.png)
